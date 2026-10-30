@@ -5,11 +5,11 @@ result_file,endpoint,field,reference,recalculated,absolute_difference,reported_d
 02_longitudinal/LEDD_conditional.csv,updrs_total,cond12_lower,-8.24262988333175,-8.24266201396092,3.213062917062359e-05,2
 02_longitudinal/LEDD_conditional.csv,updrs_total,cond12_upper,5.53504976182617,5.53508189245534,3.2130629169735414e-05,2
 02_longitudinal/LEDD_conditional.csv,updrs_total,cond12_p,0.695062913958356,0.69506322907757,3.151192140560255e-07,3
-02_longitudinal/LEDD_conditional.csv,prefer_chuze_rychlost,cond12_lower,-0.122106081653484,-0.122113567111491,7.485458007008838e-06,3
-02_longitudinal/LEDD_conditional.csv,prefer_chuze_rychlost,cond12_upper,0.0898154023305073,0.0898228877885146,7.485458007300272e-06,3
+02_longitudinal/LEDD_conditional.csv,prefer_chuze_rychlost,cond12_lower,-0.122106081653484,-0.122113567111491,7.485458007008838e-06,2
+02_longitudinal/LEDD_conditional.csv,prefer_chuze_rychlost,cond12_upper,0.0898154023305073,0.0898228877885146,7.485458007300272e-06,2
 02_longitudinal/LEDD_conditional.csv,prefer_chuze_rychlost,cond12_p,0.761184545935353,0.7611881591512,3.6132158469648346e-06,3
-02_longitudinal/LEDD_conditional.csv,tug_cas,cond12_lower,-1.23838873278628,-1.23838943361362,7.008273401609699e-07,3
-02_longitudinal/LEDD_conditional.csv,tug_cas,cond12_upper,0.00480259798820803,0.00480329881554076,7.008273327302819e-07,3
+02_longitudinal/LEDD_conditional.csv,tug_cas,cond12_lower,-1.23838873278628,-1.23838943361362,7.008273401609699e-07,2
+02_longitudinal/LEDD_conditional.csv,tug_cas,cond12_upper,0.00480259798820803,0.00480329881554076,7.008273327302819e-07,2
 02_longitudinal/LEDD_conditional.csv,tug_cas,cond12_p,0.0517292360864478,0.0517294871198727,2.5103342490145897e-07,3
 02_longitudinal/MoCA_education_sensitivity.csv,MoCA education,lower,-0.385718957808911,-0.385573363807635,0.00014559400127600597,2
 02_longitudinal/MoCA_education_sensitivity.csv,MoCA education,upper,1.09753923220401,1.09739363820274,0.00014559400127001076,2

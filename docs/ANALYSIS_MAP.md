@@ -1,4 +1,4 @@
-# Analyseübersicht für Version 0.5
+# Analyseübersicht für Version 0.6
 
 Alle Berechnungen stehen in [`R/GFREEPARK_analysis.R`](../R/GFREEPARK_analysis.R). Die nummerierten Überschriften sind zugleich navigierbare RStudio-Abschnitte. Jeder größere Block arbeitet in einem eigenen lokalen Namensraum, damit gleichnamige Hilfsvariablen nicht unbeabsichtigt andere Analysen verändern.
 
@@ -12,6 +12,7 @@ Alle Berechnungen stehen in [`R/GFREEPARK_analysis.R`](../R/GFREEPARK_analysis.R
 | 03 | Fünf explorative Endpunkte; Modelle A/B; 20 MMRM-Kontraste und 20 Interaktionen, gemeinsame BH-/Holm-Korrektur, HC3 und Einfluss | `03_exploratory/` |
 | 04 | Ergänzende Einflussdiagnostik zum TUG-Subgruppenschätzer | `03_exploratory/` |
 | 05 | Alle Manuskript- und Supplement-Abbildungen | `figures/` |
+| 05.6 | Neuberechnete LEDD-/MoCA-Werte als LuaLaTeX-Makros mit voller Präzision in Kommentaren | `latex/numeric_results.tex` |
 | 06 | Paketversionen, Input-Prüfsummen und Output-Verzeichnis | `qa/` |
 
 Die ANCOVA- und Random-intercept-Berechnungen in Abschnitt 01 sind Vergleichs- und Sensitivitätsanalysen. Die Hauptauswertung des Manuskripts steht in Abschnitt 02. Die Bezeichnungen `T2_...` und `T4_...` in einigen CSV-Dateien sind interne Ergebnisnamen und **keine aktuelle Tabellennummerierung**; die verbindliche Zuordnung steht hier.
@@ -59,3 +60,9 @@ Die ANCOVA- und Random-intercept-Berechnungen in Abschnitt 01 sind Vergleichs- u
 Die Zusammenführung verändert keine Endpunkte, Hypothesenfamilien, Kontraste, Ausschlüsse, Imputationsregeln oder Startwerte der Zufallszahlengenerierung. Die in der Vorlage verwendeten Seeds bleiben erhalten. Die MMRM-Strukturen werden in der Reihenfolge UN, HCS, HAR1 und CS versucht. Die zusätzliche Familie der 40 explorativen Tests bleibt vollständig.
 
 Offene Fragen etwa zur Geschlechtskodierung, Besuchszuordnung, Einheit einzelner Gangparameter und NMR-QC sind nicht durch die technische Bereinigung entschieden. Die Angaben im Manuskript und die AQ-Liste bleiben maßgeblich. Die CRF-Zusammenfassung berichtet die vorhandenen Flags und adjudiziert keine klinischen Ereignisse.
+
+## Zahlenübergabe in Version 0.6
+
+Abschnitt 05.6 liest die neu berechneten Dateien `LEDD_conditional.csv` und `MoCA_education_sensitivity.csv`. Er schreibt 20 LaTeX-Makros für Effektschätzer, Konfidenzgrenzen und p-Werte. Die vier entsprechenden Zellen in Tabelle S3 und der Bildungsjahre-adjustierte MoCA-Satz nutzen die Makros direkt. Vollpräzise Werte stehen als Kommentare neben den auf die Darstellungspräzision gerundeten Makros. Die Exportdatei kann damit ohne abgetippte Zahlen geprüft und erneuert werden.
+
+Die Abweichungen vom Ausgangsstand sind in `verification/NUMERICAL_VARIATION.csv` dokumentiert. Die Simulation der näherungsweisen Freiheitsgrade bleibt unverändert. Der R-Code enthält die fachliche Gliederung und die direkt ausführbaren Berechnungen.

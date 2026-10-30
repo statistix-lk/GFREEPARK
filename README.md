@@ -1,10 +1,12 @@
-# GFREEPARK · Manuskript und Supplement v0.5
+# GFREEPARK · Manuskript und Supplement v0.6
 
 **Arbeitsstand vom 30. Oktober 2026 für die Zusammenarbeit von Kamila Poláková und Lucie Kretzler.**
 
 *Gluten-free diet in Parkinson’s disease — The GFREEPARK randomised, rater-blinded, 12-month trial*
 
-Dieses Repository enthält ausschließlich die aktuelle Autorenfassung **0.5** von Manuskript und Supplement. In den Originaldokumenten heißt sie **v05 / Version 05**. Die wissenschaftlichen Texte, Tabellen, Abbildungen und offenen Autorenfragen entsprechen dieser Fassung. Der R-Code ist in **einem einzigen, vollständig ausführbaren und einheitlich formatierten Skript** zusammengeführt.
+Dieses Repository enthält die aktuelle Autorenfassung **0.6 (v06 / Version 06)** von Manuskript und Supplement. Sie beruht auf dem vollständig neu berechneten Analysestand vom 30. Oktober 2026. Die betroffenen LuaLaTeX-Zahlen werden direkt aus dem R-Ergebnisexport übernommen; alle 14 Abbildungen wurden aus dem geprüften Lauf neu erzeugt. Der R-Code steht in **einem einzigen, einheitlich formatierten Skript**.
+
+Die Dokumente wurden mit LuaLaTeX gebaut und die Analysen geprüft. Die technische Dokumentation steht in der [Validierung](verification/VALIDATION.md).
 
 ## Direkt öffnen
 
@@ -14,6 +16,7 @@ Dieses Repository enthält ausschließlich die aktuelle Autorenfassung **0.5** v
 | Supplement als PDF | [supplement.pdf](manuscript/supplement.pdf) |
 | LuaLaTeX-Hauptdatei des Manuskripts | [main.tex](manuscript/main.tex) |
 | LuaLaTeX-Hauptdatei des Supplements | [supplement.tex](manuscript/supplement.tex) |
+| Aus R erzeugte Zahlen für beide LuaLaTeX-Dokumente | [numeric_results.tex](manuscript/numeric_results.tex) |
 | Vollständige Analysen und alle 14 Abbildungen | [GFREEPARK_analysis.R](R/GFREEPARK_analysis.R) |
 | Zuordnung von Tabellen und Abbildungen zum Code | [Analyseübersicht](docs/ANALYSIS_MAP.md) |
 | Datenanforderungen | [data/README.md](data/README.md) |
@@ -25,12 +28,13 @@ Dieses Repository enthält ausschließlich die aktuelle Autorenfassung **0.5** v
 R/
   GFREEPARK_analysis.R       Ein einziges Analyseskript
 manuscript/
-  main.tex / main.pdf       Manuskript v0.5
-  supplement.tex / .pdf     Supplement v0.5
+  main.tex / main.pdf       Manuskript v0.6
+  supplement.tex / .pdf     Supplement v0.6
   sections/                Text, Literatur und Autorenfragen
   tables/                  Gesetzte Tabellen
   figures/                 Aktuelle Abbildungen als Vektorgrafiken
   fonts/                   Mitgelieferte Schriften samt Lizenzen
+  numeric_results.tex      Aus R exportierte aktuelle Zahlen
   build.lua                Beide PDFs mit LuaLaTeX bauen
 docs/                      Analyseübersicht und Reproduzierbarkeit
 data/                      Anleitung; keine Teilnehmerdaten
@@ -89,7 +93,9 @@ Mit `--skip-figures` werden alle Analysen ohne Abbildungen berechnet; `--help` z
 
 Die Berechnung erzeugt CSV-Ergebnisse, Modellobjekte, Abbildungen und eine Sitzungsdokumentation im gewählten Ausgabeordner. Dazu gehören auch individuelle Diagnostikdateien. **Diese lokalen Dateien gehören nicht auf GitHub.** `data/` und `output/` sind über `.gitignore` geschützt; externe Ausgabeordner müssen ebenfalls privat bleiben.
 
-Die mitgelieferten v0.5-Dokumente werden durch den R-Lauf nicht verändert. Änderungen an Texten, Tabellen oder Abbildungen werden nach fachlicher Prüfung ausdrücklich in die LuaLaTeX-Quellen übernommen.
+Der R-Lauf verändert die mitgelieferten Dokumente nicht direkt. Er schreibt außerdem `latex/numeric_results.tex` mit den neu berechneten Werten und deren vollständiger Präzision in Kommentaren. Beide LuaLaTeX-Hauptdateien binden diese Datei ein. Nach Prüfung eines neuen Rechenlaufs werden der Export nach `manuscript/numeric_results.tex` und die geprüften PDF-Abbildungen nach `manuscript/figures/` übernommen und beide Dokumente neu gebaut. Genau dieser Abgleich wurde für v0.6 durchgeführt.
+
+Die betroffenen Text-/Tabellenangaben sind die LEDD-bedingten 12-Monats-Kontraste in Tabelle S3 und der für Bildungsjahre adjustierte MoCA-Vergleich im Manuskript. Die ursprüngliche Darstellungspräzision bleibt erhalten; es wird keine zusätzliche Genauigkeit vorgetäuscht.
 
 ## Enthaltener Analyseumfang
 
@@ -97,9 +103,9 @@ Die mitgelieferten v0.5-Dokumente werden durch den R-Lauf nicht verändert. Änd
 - Longitudinale MMRM-Modelle, Verlaufsschätzer, LEDD-Analysen, MoCA und Responderanalysen.
 - NMR-Metabolom und deskriptive Zusammenfassung der dokumentierten CRF-Ereignisfelder.
 - Die vollständige im Supplement berichtete Familie von 40 explorativen Tests sowie HC3- und Einflussdiagnostik.
-- Abbildungen 1–7 und S1–S7 mit den für v0.5 verwendeten Berechnungen.
+- Abbildungen 1–7 und S1–S7 mit den für v0.6 verwendeten Berechnungen.
 
-Die separat vorbereiteten **13 zusätzlichen Tests** zu gastrointestinalen Symptomen, PDQ-39-Domänen und dem globalen O’Brien-Test sind noch nicht in Manuskript oder Supplement v0.5 aufgenommen. Sie sind deshalb nicht Bestandteil dieses Repositorys. Ebenso fehlen historische Manuskriptfassungen, Rohdaten, Gesprächsarchive und Arbeitsdossiers.
+Die separat vorbereiteten **13 zusätzlichen Tests** zu gastrointestinalen Symptomen, PDQ-39-Domänen und dem globalen O’Brien-Test sind noch nicht in Manuskript oder Supplement v0.6 aufgenommen. Sie sind deshalb nicht Bestandteil dieses Repositorys. Ebenso fehlen historische Manuskriptfassungen, Rohdaten, Gesprächsarchive und Arbeitsdossiers.
 
 ## Wissenschaftlicher Status
 

@@ -1,5 +1,5 @@
 % !TeX program = lualatex
-% GFREEPARK v05. Compile with: texlua build.lua
+% GFREEPARK v06. Compile with: texlua build.lua
 \documentclass[fontsize=10.5pt,a4paper,DIV=10]{scrartcl}
 \usepackage[left=20mm,right=20mm,top=22mm,bottom=22mm,headheight=21pt,headsep=7mm,footskip=11mm]{geometry}
 \usepackage{lmodern}
@@ -16,7 +16,7 @@
 \definecolor{muted}{HTML}{526370}
 \definecolor{pale}{HTML}{EDF3F5}
 \definecolor{aqcol}{HTML}{8B5538}
-\hypersetup{pdftitle={GFREEPARK supplementary material},pdfauthor={Kamila Poláková et al., Lucie Kretzler},pdfsubject={Author working manuscript, version 05},pdfcreator={LuaLaTeX}}
+\hypersetup{pdftitle={GFREEPARK supplementary material},pdfauthor={Kamila Poláková et al., Lucie Kretzler},pdfsubject={Author working manuscript, version 06},pdfcreator={LuaLaTeX}}
 \setkomafont{section}{\sffamily\Large\bfseries\color{navy}}
 \setkomafont{subsection}{\sffamily\normalsize\bfseries\color{navy}}
 \RedeclareSectionCommand[beforeskip=14pt,afterskip=6pt]{section}
@@ -32,14 +32,15 @@
 \renewcommand{\topfraction}{.90}\renewcommand{\bottomfraction}{.85}\renewcommand{\textfraction}{.08}
 \clearpairofpagestyles
 \ihead{\sffamily\scriptsize\color{muted}GFREEPARK\quad /\quad Poláková et al.}
-\ohead{\sffamily\scriptsize\color{muted}AUTHOR DRAFT\quad v05}
+\ohead{\sffamily\scriptsize\color{muted}AUTHOR DRAFT\quad v06}
 \ifoot{\sffamily\scriptsize\color{muted}GFREEPARK author draft}
 \ofoot{\sffamily\small\color{navy}\thepage}
 \setlength{\LTpre}{6pt}\setlength{\LTpost}{5pt}
+\input{numeric_results}
 \begin{document}
 {\sffamily\small\bfseries\color{teal}SUPPLEMENTARY MATERIAL\hfill GFREEPARK}\par\vspace{6pt}{\color{teal}\rule{\linewidth}{1.2pt}}\par\vspace{10pt}
 {\fontsize{20}{24}\selectfont\bfseries\color{navy}\RaggedRight Gluten-free diet in Parkinson’s disease\par}
-{\sffamily\large\color{muted}Supplementary methods, tables and figures · Version 05\par}\vspace{10pt}
+{\sffamily\large\color{muted}Supplementary methods, tables and figures · Version 06\par}\vspace{10pt}
 \section*{Supplementary methods}
 \subsection*{Models}
 \justifying\textbf{MMRM.} For participant $i$ and follow-up visit $t \in \{1.5, 6, 9, 12\}$ months, the model was $Y_{it} = \beta_{0t} + \beta_{1t} Y_{i0} + \gamma_t \,\mathrm{GFD}_i + \varepsilon_{it}$, with $\varepsilon_i \sim N(0, \Sigma)$ and $\Sigma$ unstructured (four variances, six correlations). $\gamma_{12}$ is the primary contrast. The average difference is $\frac{1}{4}\sum_t \gamma_t$. Fitted with nlme::gls (REML). Contrasts and Satterthwaite-type degrees of freedom with emmeans. Fallback structures were not needed for any endpoint. They were heterogeneous compound symmetry, heterogeneous continuous-time AR(1), compound symmetry.\par
@@ -133,10 +134,10 @@ Levodopa equivalent daily dose & 67.8\newline(−6.5 to 142.1) & 4.4\newline(−
 \midrule\endhead
 \midrule\multicolumn{4}{r}{\scriptsize Continued on next page}\\\endfoot
 \bottomrule\endlastfoot
-MDS-UPDRS total score & 0.759 (−0.358 to 1.876), 0.18 & −1.04 (−7.99 to 5.90) & −1.35 (−8.24 to 5.54)\\[2pt]
-MDS-UPDRS Part III & −0.185 (−0.864 to 0.494), 0.59 & 0.20 (−3.61 to 4.01) & 0.36 (−3.57 to 4.29)\\[2pt]
-Gait speed, preferred pace & −0.008 (−0.024 to 0.008), 0.32 & −0.02 (−0.12 to 0.08) & −0.02 (−0.12 to 0.09)\\[2pt]
-Timed Up and Go & 0.086 (−0.017 to 0.190), 0.10 & −0.58 (−1.17 to 0.02) & −0.62 (−1.24 to 0.00)\\[2pt]
+MDS-UPDRS total score & 0.759 (−0.358 to 1.876), 0.18 & −1.04 (−7.99 to 5.90) & \GFLeddTotalEst{} (\GFLeddTotalLower{} to \GFLeddTotalUpper{})\\[2pt]
+MDS-UPDRS Part III & −0.185 (−0.864 to 0.494), 0.59 & 0.20 (−3.61 to 4.01) & \GFLeddMotorEst{} (\GFLeddMotorLower{} to \GFLeddMotorUpper{})\\[2pt]
+Gait speed, preferred pace & −0.008 (−0.024 to 0.008), 0.32 & −0.02 (−0.12 to 0.08) & \GFLeddGaitEst{} (\GFLeddGaitLower{} to \GFLeddGaitUpper{})\\[2pt]
+Timed Up and Go & 0.086 (−0.017 to 0.190), 0.10 & −0.58 (−1.17 to 0.02) & \GFLeddTugEst{} (\GFLeddTugLower{} to \GFLeddTugUpper{})\\[2pt]
 \end{longtable}
 {\fontsize{8}{10.5}\selectfont\raggedright MMRM with baseline LEDD (per 100 mg/day) and the time-varying change in LEDD from baseline (per 100 mg/day) as additional covariates. Associations are conditional, observational within-trial estimates and may reflect confounding by indication (dose increases in participants who deteriorate).\par}
 \endgroup
@@ -337,7 +338,7 @@ Glycerol & 57 & 1.00 (0.84 to 1.20) & 0.99 & 0.99 & 0.86 & 0.89 & 0.98 & 0.52\\[
 \clearpage
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{figures/Figure_S6.pdf}
-\caption*{\textbf{Figure S6. Post hoc V6 MMRM differences across five outcomes and medication variants.} The previous MMRM (no LEDD terms) is shown beside A (baseline LEDD) and B (additionally time-varying LEDD change). Nominal 95\% intervals. GFD minus control. All models include baseline outcome × visit and allocation × visit. These comparisons assess model sensitivity and do not isolate a causal medication-independent effect. *Gait units require confirmation.}
+\caption*{\textbf{Figure S6. Post hoc V6 MMRM differences across five outcomes and medication variants.} The MMRM without LEDD terms is shown beside A (baseline LEDD) and B (additionally time-varying LEDD change). Nominal 95\% intervals. GFD minus control. All models include baseline outcome × visit and allocation × visit. These comparisons assess model sensitivity and do not isolate a causal medication-independent effect. *Gait units require confirmation.}
 \end{figure}\FloatBarrier
 \clearpage
 \begin{figure}[H]\centering

@@ -1,4 +1,4 @@
--- GFREEPARK v05: compile main.tex and supplement.tex with LuaLaTeX (texlua build.lua).
+-- GFREEPARK v06: compile main.tex and supplement.tex with LuaLaTeX (texlua build.lua).
 local lfs=require('lfs')
 local dir=(arg[0] or 'build.lua'):match('^(.*)/[^/]+$') or '.'
 assert(lfs.chdir(dir))

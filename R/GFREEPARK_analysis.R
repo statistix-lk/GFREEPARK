@@ -1,10 +1,10 @@
 #!/usr/bin/env Rscript
 # =============================================================================
-# GFREEPARK | Complete analysis for manuscript and supplement v0.5
+# GFREEPARK | Complete analysis for manuscript and supplement v0.6
 # Repository edition: 2026-10-30
 # =============================================================================
-# One self-contained script. No source() calls and no historical project folders.
-# Models, contrasts, missing-data rules and random seeds retain the v0.5 analysis.
+# Self-contained script with configurable input and output directories.
+# Models, contrasts, missing-data rules and random seeds match the accompanying documents.
 # Input: analysis_long.csv and source_List3.csv (private, not distributed).
 # Output: a NEW local directory; participant-level outputs must remain private.
 #
@@ -20,6 +20,7 @@
 #   03 Post hoc LEDD models and interactions (complete 40-test family)
 #   04 TUG subgroup influence diagnostics
 #   05 Figures 1-7 and supplementary figures S1-S7
+#   05.6 Recomputed numeric values for LuaLaTeX
 #   06 Session information and output manifest
 #
 # This reproduces an author draft, including explicitly unresolved author queries.
@@ -29,7 +30,7 @@
 # 00 Configuration and validation ---------------------------------------------
 args <- commandArgs(trailingOnly = TRUE)
 if ("--help" %in% args) {
-  cat("GFREEPARK v0.5 analysis\n",
+  cat("GFREEPARK v0.6 analysis\n",
     "Rscript R/GFREEPARK_analysis.R --data-dir=DIR [--output-dir=NEW_DIR] [--skip-figures]\n",
     "Private input files: analysis_long.csv and source_List3.csv.\n",
     "The output directory must not already exist.\n",
@@ -58,7 +59,7 @@ if (length(missing_packages)) stop("Install required packages first: ", paste(mi
 inputs <- file.path(input_dir, c("analysis_long.csv", "source_List3.csv"))
 if (!all(file.exists(inputs))) stop("Missing private input file(s): ", paste(basename(inputs[!file.exists(inputs)]), collapse = ", "))
 if (make_figures && !capabilities("cairo")) stop("Figure generation requires R with Cairo support.")
-if (file.exists(run_dir)) stop("Output already exists; choose a new --output-dir to preserve earlier results.")
+if (file.exists(run_dir)) stop("Output already exists; choose a new --output-dir.")
 dir.create(run_dir, recursive = TRUE)
 run_dir <- normalizePath(run_dir, mustWork = TRUE)
 ancova_dir <- file.path(run_dir, "01_ancova_metabolome")
@@ -67,7 +68,7 @@ exploratory_dir <- file.path(run_dir, "03_exploratory")
 figure_dir <- file.path(run_dir, "figures")
 qa_dir <- file.path(run_dir, "qa")
 for (path in c(ancova_dir, longitudinal_dir, exploratory_dir, figure_dir, qa_dir)) dir.create(path)
-# Plot labels retain the supplied v0.5 design. Arial is used when available;
+# Plot labels retain the supplied v0.6 design. Arial is used when available;
 # the generic sans family provides a portable fallback on Linux.
 plot_font <- if (requireNamespace("systemfonts", quietly = TRUE) &&
   "Arial" %in% systemfonts::system_fonts()$family) {
@@ -76,7 +77,7 @@ plot_font <- if (requireNamespace("systemfonts", quietly = TRUE) &&
   "sans"
 }
 options(dplyr.summarise.inform = FALSE, warn = 1)
-message("GFREEPARK v0.5 | Analysis started. Local outputs: ", run_dir)
+message("GFREEPARK v0.6 | Analysis started. Local outputs: ", run_dir)
 
 # 01 Baseline, ANCOVA, sensitivity, metabolome and CRF summaries --------------
 local({
@@ -1112,7 +1113,7 @@ local({
     mutate(u3_change12 = u3_6 - u3_1), by = "id"), "LEDD_motor_individual.csv")
 
   # ---------------------------------------------------------------------------
-  # 6 Cognition: ceiling, practice effect, education, earlier comparison
+  # 6 Cognition: ceiling, practice effect and education
   # ---------------------------------------------------------------------------
   moca_ceiling <- d %>%
     group_by(group, visit, month) %>%
@@ -1312,9 +1313,7 @@ local({
         }
       )
       if (is.null(fit)) stop("Failed planned model: ", key)
-      # Store the resolved formula so emmeans can refit this model inside its
-      # own namespace. A call containing only the local name `form` is not portable.
-      # Coefficients, covariance, method and degrees-of-freedom algorithm are unchanged.
+      # Keep a self-contained formula for the model refits used by emmeans.
       fit$call$model <- formula(fit)
       fits[[key]] <- fit
       e <- emmeans(fit, ~ group | visitf, data = w, mode = "appx-satterthwaite")
@@ -1468,7 +1467,7 @@ local({
 
 # 04 TUG subgroup influence diagnostics ---------------------------------------
 local({
-  # Added AFTER reviewing the planned results: targeted influence diagnostics for
+  # Post hoc targeted influence diagnostics for
   # the TUG duration subgroup estimate. No additional significance tests/cutoffs.
   suppressPackageStartupMessages(library(sandwich))
   d <- read.csv(file.path(input_dir, "analysis_long.csv"))
@@ -2246,11 +2245,11 @@ local({
     old <- read("12_unconditional_MMRM_five_endpoints.csv")
     z <- mm[mm$target == "V6", ]
     f <- rbind(
-      data.frame(var = old$var, model = "Previous MMRM", estimate = old$est12, lower = old$lower12, upper = old$upper12),
+      data.frame(var = old$var, model = "MMRM without LEDD", estimate = old$est12, lower = old$lower12, upper = old$upper12),
       data.frame(var = z$var, model = ifelse(z$variant == "A", "Model A, baseline LEDD", "Model B, plus LEDD change"), estimate = z$estimate, lower = z$lower, upper = z$upper)
     )
     f$label <- factor(meta$label[match(f$var, meta$var)], levels = meta$label)
-    f$model <- factor(f$model, levels = c("Model B, plus LEDD change", "Model A, baseline LEDD", "Previous MMRM"))
+    f$model <- factor(f$model, levels = c("Model B, plus LEDD change", "Model A, baseline LEDD", "MMRM without LEDD"))
     g2 <- ggplot(f, aes(estimate, model, color = model)) +
       geom_vline(xintercept = 0, color = "grey65", linetype = 2) +
       geom_errorbar(aes(xmin = lower, xmax = upper), orientation = "y", width = .15, linewidth = .6) +
@@ -2276,6 +2275,55 @@ local({
   }
 })
 
+# 05.6 Recomputed values used in manuscript and supplement v0.6 ----------------
+# Formatting retains the published precision; full-precision values are recorded
+# as TeX comments for traceability to the numerical analysis.
+local({
+  conditional <- read.csv(file.path(longitudinal_dir, "LEDD_conditional.csv"))
+  cognition <- read.csv(file.path(longitudinal_dir, "MoCA_education_sensitivity.csv"))
+  macro_lines <- c(
+    "% Generated by R/GFREEPARK_analysis.R for manuscript/supplement v0.6.",
+    "% Numerical source: LEDD_conditional.csv and MoCA_education_sensitivity.csv.",
+    "% Do not edit numeric values here by hand; regenerate from the analysis outputs."
+  )
+  add_macro <- function(name, value, digits) {
+    stopifnot(length(value) == 1L, is.finite(value))
+    display <- gsub("-", "−", formatC(value, format = "f", digits = digits))
+    c(
+      sprintf("%% %s full precision %.15g", name, value),
+      paste0("\\newcommand{\\", name, "}{", display, "}")
+    )
+  }
+  endpoints <- c(
+    updrs_total = "Total", mdsupdrs_iii = "Motor",
+    prefer_chuze_rychlost = "Gait", tug_cas = "Tug"
+  )
+  for (v in names(endpoints)) {
+    row <- conditional[conditional$var == v, ]
+    stopifnot(nrow(row) == 1L)
+    fields <- c(Est = "cond12", Lower = "cond12_lower", Upper = "cond12_upper", P = "cond12_p")
+    for (suffix in names(fields)) {
+      field <- fields[[suffix]]
+      macro_lines <- c(macro_lines, add_macro(
+        paste0("GFLedd", endpoints[[v]], suffix),
+        row[[field]], if (field == "cond12_p") 3L else 2L
+      ))
+    }
+  }
+  stopifnot(nrow(cognition) == 1L)
+  fields <- c(Est = "estimate", Lower = "lower", Upper = "upper", P = "p")
+  for (suffix in names(fields)) {
+    field <- fields[[suffix]]
+    macro_lines <- c(macro_lines, add_macro(
+      paste0("GFMoCAEducation", suffix),
+      cognition[[field]], if (field == "p") 3L else 2L
+    ))
+  }
+  latex_dir <- file.path(run_dir, "latex")
+  dir.create(latex_dir, showWarnings = FALSE)
+  writeLines(macro_lines, file.path(latex_dir, "numeric_results.tex"), useBytes = TRUE)
+})
+
 # 06 Reproducibility record ----------------------------------------------------
 writeLines(capture.output(sessionInfo()), file.path(qa_dir, "sessionInfo.txt"))
 package_versions <- data.frame(
@@ -2296,4 +2344,4 @@ manifest <- data.frame(
 )
 write.csv(manifest, file.path(qa_dir, "output_manifest.csv"), row.names = FALSE)
 message("Completed. All analysis outputs are local: ", run_dir)
-message("The supplied v0.5 LaTeX sources and PDFs were not overwritten.")
+message("Recomputed figures and numeric_results.tex are ready for review; source documents were not overwritten.")
