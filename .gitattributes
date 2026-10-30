@@ -1,0 +1,6 @@
+* text=auto
+*.R text eol=lf
+*.tex text eol=lf
+*.md text eol=lf
+*.pdf binary
+*.otf binary

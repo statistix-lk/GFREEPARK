@@ -1,0 +1,347 @@
+% !TeX program = lualatex
+% GFREEPARK v05. Compile with: texlua build.lua
+\documentclass[fontsize=10.5pt,a4paper,DIV=10]{scrartcl}
+\usepackage[left=20mm,right=20mm,top=22mm,bottom=22mm,headheight=21pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{lmodern}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[Path=fonts/,BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[Path=fonts/,BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]
+\setmonofont{lmmono10-regular.otf}[Path=fonts/]
+\usepackage{microtype,setspace,graphicx,longtable,booktabs,array,ragged2e}
+\usepackage[table]{xcolor}
+\usepackage{caption,placeins,needspace,scrlayer-scrpage,float}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{203E50}
+\definecolor{teal}{HTML}{087E86}
+\definecolor{muted}{HTML}{526370}
+\definecolor{pale}{HTML}{EDF3F5}
+\definecolor{aqcol}{HTML}{8B5538}
+\hypersetup{pdftitle={GFREEPARK supplementary material},pdfauthor={Kamila Poláková et al., Lucie Kretzler},pdfsubject={Author working manuscript, version 05},pdfcreator={LuaLaTeX}}
+\setkomafont{section}{\sffamily\Large\bfseries\color{navy}}
+\setkomafont{subsection}{\sffamily\normalsize\bfseries\color{navy}}
+\RedeclareSectionCommand[beforeskip=14pt,afterskip=6pt]{section}
+\RedeclareSectionCommand[beforeskip=10pt,afterskip=4pt]{subsection}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setstretch{1.12}\emergencystretch=2em
+\clubpenalty=10000\widowpenalty=10000
+\newcommand{\aq}[1]{\textsuperscript{\textcolor{aqcol}{\sffamily\scriptsize AQ#1}}}
+\newcommand{\pair}[2]{#1\newline #2}
+\newcommand{\tabletitle}[2]{{\color{teal}\sffamily\bfseries\normalsize #1}\quad{\sffamily\bfseries\normalsize #2}}
+\captionsetup{labelformat=empty,justification=raggedright,singlelinecheck=false,font={small,sf},skip=7pt}
+\setlength{\textfloatsep}{13pt}\setlength{\intextsep}{11pt}
+\renewcommand{\topfraction}{.90}\renewcommand{\bottomfraction}{.85}\renewcommand{\textfraction}{.08}
+\clearpairofpagestyles
+\ihead{\sffamily\scriptsize\color{muted}GFREEPARK\quad /\quad Poláková et al.}
+\ohead{\sffamily\scriptsize\color{muted}AUTHOR DRAFT\quad v05}
+\ifoot{\sffamily\scriptsize\color{muted}GFREEPARK author draft}
+\ofoot{\sffamily\small\color{navy}\thepage}
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{5pt}
+\begin{document}
+{\sffamily\small\bfseries\color{teal}SUPPLEMENTARY MATERIAL\hfill GFREEPARK}\par\vspace{6pt}{\color{teal}\rule{\linewidth}{1.2pt}}\par\vspace{10pt}
+{\fontsize{20}{24}\selectfont\bfseries\color{navy}\RaggedRight Gluten-free diet in Parkinson’s disease\par}
+{\sffamily\large\color{muted}Supplementary methods, tables and figures · Version 05\par}\vspace{10pt}
+\section*{Supplementary methods}
+\subsection*{Models}
+\justifying\textbf{MMRM.} For participant $i$ and follow-up visit $t \in \{1.5, 6, 9, 12\}$ months, the model was $Y_{it} = \beta_{0t} + \beta_{1t} Y_{i0} + \gamma_t \,\mathrm{GFD}_i + \varepsilon_{it}$, with $\varepsilon_i \sim N(0, \Sigma)$ and $\Sigma$ unstructured (four variances, six correlations). $\gamma_{12}$ is the primary contrast. The average difference is $\frac{1}{4}\sum_t \gamma_t$. Fitted with nlme::gls (REML). Contrasts and Satterthwaite-type degrees of freedom with emmeans. Fallback structures were not needed for any endpoint. They were heterogeneous compound symmetry, heterogeneous continuous-time AR(1), compound symmetry.\par
+\justifying\textbf{Random-slope model.} On all five visits including baseline ($m = 0$), the model was $Y_{im} = \alpha + \beta m + \delta\, m\,\mathrm{GFD}_i + u_{0i} + u_{1i} m + e_{im}$, with correlated random intercepts and slopes. No main effect of allocation is included, so the expected baseline is equal in both groups (constrained longitudinal analysis). $12\delta$ is the difference in change per year. Fitted with lme4/lmerTest (REML, Satterthwaite).\par
+\justifying\textbf{LEDD-conditional MMRM.} As above, with baseline LEDD and the time-varying difference $\mathrm{LEDD}_{it} - \mathrm{LEDD}_{i0}$ (both per 100 mg/day) as additional covariates.\par
+\justifying\textbf{Missing data.} The MMRM uses all observed values under missing at random. Two GFD participants lacked MDS-UPDRS Part IV at 12 months. Multiple imputation used predictive mean matching (50 data sets) of the four parts at baseline and 12 months with allocation as predictor. Delta-adjusted analyses added 5 or 10 points to the imputed 12-month total of these participants before Rubin's rules were applied.\par
+\justifying\textbf{Verification.} In participants with all four follow-up visits, the unstructured MMRM reproduced the per-visit analysis of covariance exactly (maximum absolute difference 5.3e-15). Key 12-month MMRM estimates were recomputed independently by generalised least squares in Python/NumPy.\par
+\clearpage
+\subsection*{Additional post hoc exploratory analyses}
+The plan was written after previous results had been reviewed and before the additional models were run. It is not a prospective trial SAP. Five outcomes were selected, namely MoCA, MDS-UPDRS III, TUG time, preferred gait speed and fast step length (the latter selected in response to an earlier nominal result). The same 57-person final dataset was used, preserving the existing duplicate exclusion and missing values. V6 is the final event label, conventionally described as 12 months in the main manuscript. Actual visit dates remain to be confirmed (AQ5). No linear-time assumption was needed for these new categorical-visit MMRMs.\par
+\textbf{Medication variants.} A adds baseline LEDD/100 to the earlier MMRM, and B additionally adds change from baseline in LEDD/100 at each visit. No covariance-structure search was undertaken, and all ten additional fits used an unstructured covariance and REML. Baseline outcome × visit and allocation × visit were included. Approximate Satterthwaite degrees of freedom were obtained with emmeans. Two contrasts per fit were evaluated, the V6 contrast and the equally weighted average of V2/V4/V5/V6. A/B use the same complete covariate rows within each endpoint. Medication coefficients are associative and can be affected by confounding by indication.\par
+\textbf{Effect modification.} For each endpoint and variant, separate V6 models included (i) baseline outcome + allocation × indicator(duration ≤5 years) + baseline LEDD, or (ii) allocation × centred, standardised baseline outcome + baseline LEDD. B additionally includes V6 change in LEDD. Baseline standardisation uses the SD in the complete-case endpoint sample. HC3 covariance and residual-df t inference were used. The duration threshold had appeared in a metabolic analysis in the congress abstract. The clinical interaction analyses were added post hoc. Estimates at baseline quartiles are predictions from a continuous model, not additional dichotomised strata.\par
+\textbf{Multiplicity and reporting.} Twenty MMRM contrasts and twenty interaction tests form the 40-test family. Both BH and Holm corrections were calculated over all forty. All Holm-adjusted p values are 1.000. BH values are shown. This correction does not encompass earlier analyses or endpoint selection. Stratum confidence intervals are nominal, not simultaneous, and are not separate significance tests. Each formal planned new test is listed in Tables S9 and S10.\par
+\textbf{Robustness.} Ten V6 ANCOVAs without interactions used HC3 covariance. Their coefficients and standard errors were verified independently by matrix calculation (maximum standard-error difference, $4.0\times10^{-15}$). Overall leave-one-participant-out estimates are reported in Table S12. After seeing the TUG subgroup signal, a targeted influence analysis repeated its duration-interaction model with each participant omitted. This choice was made after the results were known. No participant was excluded as a result. Three overlapping medication-conditional MMRM estimates reproduced the earlier medication-conditional analysis to within $2.1\times10^{-13}$. All ten additional MMRMs converged. Fit logs and complete results are available with the analysis code.\par
+\clearpage\section*{Supplementary tables}
+\begingroup\sffamily\setstretch{1.0}\fontsize{8}{10}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{3.0cm}>{\Centering\arraybackslash}p{2.25cm}>{\Centering\arraybackslash}p{2.25cm}>{\Centering\arraybackslash}p{2.25cm}>{\Centering\arraybackslash}p{2.25cm}>{\Centering\arraybackslash}p{2.25cm}>{\Centering\arraybackslash}p{0.9cm}}
+\multicolumn{7}{@{}p{\linewidth}@{}}{\tabletitle{Table S1.}{MMRM differences GFD − control at each follow-up visit, average over follow-up and joint test}}\\[6pt]
+\toprule
+\textbf{Endpoint} & \textbf{1.5 months} & \textbf{6 months} & \textbf{9 months} & \textbf{12 months} & \textbf{Average} & \textbf{Joint p}\\
+\midrule\endfirsthead
+\multicolumn{7}{l}{\small\sffamily\bfseries Table S1. Continued}\\[3pt]
+\toprule
+\textbf{Endpoint} & \textbf{1.5 months} & \textbf{6 months} & \textbf{9 months} & \textbf{12 months} & \textbf{Average} & \textbf{Joint p}\\
+\midrule\endhead
+\midrule\multicolumn{7}{r}{\scriptsize Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+\rowcolor{pale}\multicolumn{7}{l}{\sffamily\bfseries\color{navy} Primary endpoint}\\
+MDS-UPDRS total score & −4.9\newline(−10.2 to 0.4), 0.067 & −6.7\newline(−13.3 to −0.2), 0.045 & −0.7\newline(−7.5 to 6.1), 0.83 & −1.0\newline(−8.0 to 5.9), 0.76 & −3.4\newline(−8.4 to 1.6), 0.18 & 0.11\\[2pt]
+\rowcolor{pale}\multicolumn{7}{l}{\sffamily\bfseries\color{navy} Key secondary endpoints}\\
+MoCA & 0.3\newline(−0.8 to 1.3), 0.61 & 0.7\newline(−0.1 to 1.5), 0.097 & 0.8\newline(−0.2 to 1.8), 0.12 & 0.4\newline(−0.4 to 1.1), 0.33 & 0.5\newline(−0.2 to 1.2), 0.13 & 0.44\\[2pt]
+PDQ-39 summary index & 0.0\newline(−2.9 to 2.8), 0.99 & −1.0\newline(−5.0 to 3.1), 0.63 & −2.2\newline(−6.5 to 2.1), 0.31 & −3.8\newline(−8.3 to 0.6), 0.089 & −1.8\newline(−5.0 to 1.5), 0.29 & 0.41\\[2pt]
+SCOPA-AUT & 0.9\newline(−1.5 to 3.3), 0.45 & 0.1\newline(−2.7 to 2.9), 0.96 & 1.5\newline(−1.2 to 4.2), 0.27 & −0.9\newline(−3.6 to 1.7), 0.49 & 0.4\newline(−1.9 to 2.7), 0.73 & 0.095\\[2pt]
+PSQI global score & 0.1\newline(−0.8 to 1.0), 0.84 & −1.0\newline(−2.3 to 0.3), 0.13 & −0.5\newline(−1.9 to 1.0), 0.51 & −0.3\newline(−1.7 to 1.1), 0.63 & −0.4\newline(−1.4 to 0.5), 0.38 & 0.54\\[2pt]
+Beck Depression Inventory & 0.1\newline(−1.5 to 1.6), 0.95 & 1.2\newline(−0.8 to 3.1), 0.24 & 0.2\newline(−1.6 to 1.9), 0.87 & −0.8\newline(−3.0 to 1.5), 0.51 & 0.2\newline(−1.4 to 1.7), 0.84 & 0.29\\[2pt]
+Gait speed, preferred pace & 0.04\newline(−0.03 to 0.11), 0.22 & 0.01\newline(−0.06 to 0.09), 0.75 & −0.01\newline(−0.11 to 0.08), 0.82 & −0.02\newline(−0.12 to 0.08), 0.70 & 0.01\newline(−0.06 to 0.08), 0.86 & 0.67\\[2pt]
+\rowcolor{pale}\multicolumn{7}{l}{\sffamily\bfseries\color{navy} Other secondary endpoints}\\
+MDS-UPDRS Part I & −1.8\newline(−3.4 to −0.2), 0.031 & −1.0\newline(−3.0 to 1.1), 0.35 & 0.1\newline(−2.2 to 2.4), 0.93 & 0.1\newline(−2.1 to 2.3), 0.94 & −0.6\newline(−2.2 to 0.9), 0.42 & 0.11\\[2pt]
+MDS-UPDRS Part II & −0.7\newline(−2.3 to 0.9), 0.38 & −2.3\newline(−4.4 to −0.3), 0.025 & −1.1\newline(−3.0 to 0.8), 0.24 & −0.1\newline(−2.0 to 1.8), 0.90 & −1.1\newline(−2.6 to 0.5), 0.17 & 0.10\\[2pt]
+MDS-UPDRS Part III & −2.1\newline(−5.1 to 1.0), 0.18 & −2.2\newline(−5.6 to 1.2), 0.21 & 1.3\newline(−2.7 to 5.2), 0.52 & 0.2\newline(−3.6 to 4.0), 0.92 & −0.7\newline(−3.1 to 1.8), 0.58 & 0.43\\[2pt]
+MDS-UPDRS Part IV & −0.3\newline(−1.6 to 1.0), 0.63 & −1.4\newline(−3.2 to 0.4), 0.12 & −0.8\newline(−2.6 to 1.0), 0.39 & −1.0\newline(−2.9 to 1.0), 0.33 & −0.9\newline(−2.2 to 0.5), 0.21 & 0.51\\[2pt]
+Timed Up and Go & −0.62\newline(−1.29 to 0.05), 0.070 & −0.24\newline(−0.80 to 0.32), 0.39 & −0.46\newline(−1.08 to 0.17), 0.15 & −0.58\newline(−1.17 to 0.02), 0.057 & −0.47\newline(−0.94 to −0.01), 0.045 & 0.23\\[2pt]
+Gait speed, fast pace & −0.02\newline(−0.10 to 0.06), 0.62 & −0.06\newline(−0.16 to 0.04), 0.23 & −0.05\newline(−0.16 to 0.05), 0.31 & 0.04\newline(−0.08 to 0.17), 0.47 & −0.02\newline(−0.10 to 0.06), 0.59 & 0.19\\[2pt]
+Short FES-I & 0.5\newline(−0.4 to 1.3), 0.25 & 0.1\newline(−1.1 to 1.4), 0.85 & 0.3\newline(−0.7 to 1.3), 0.55 & 0.1\newline(−1.0 to 1.3), 0.81 & 0.3\newline(−0.6 to 1.1), 0.55 & 0.70\\[2pt]
+\rowcolor{pale}\multicolumn{7}{l}{\sffamily\bfseries\color{navy} Dopaminergic medication}\\
+Levodopa equivalent daily dose & −4\newline(−24 to 15), 0.67 & 9\newline(−58 to 75), 0.80 & 40\newline(−55 to 135), 0.40 & 61\newline(−51 to 174), 0.28 & 26\newline(−38 to 90), 0.41 & 0.64\\[2pt]
+\end{longtable}
+{\fontsize{8}{10.5}\selectfont\raggedright Difference (95\% CI). P. Unstructured covariance for all endpoints. The average is the equally weighted mean of the four visit-specific differences. The joint p tests all four differences simultaneously (F test).\par}
+\endgroup
+
+\begingroup\sffamily\setstretch{1.0}\fontsize{8}{10}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{3.2cm}>{\Centering\arraybackslash}p{2.7cm}>{\Centering\arraybackslash}p{2.7cm}>{\Centering\arraybackslash}p{2.7cm}>{\Centering\arraybackslash}p{0.9cm}>{\Centering\arraybackslash}p{2.9cm}}
+\multicolumn{6}{@{}p{\linewidth}@{}}{\tabletitle{Table S2.}{Rate of change per year in constrained random-slope models}}\\[6pt]
+\toprule
+\textbf{Endpoint} & \textbf{GFD, change per year (95\% CI)} & \textbf{Control, change per year (95\% CI)} & \textbf{Difference (95\% CI)} & \textbf{p} & \textbf{Random effects}\\
+\midrule\endfirsthead
+\multicolumn{6}{l}{\small\sffamily\bfseries Table S2. Continued}\\[3pt]
+\toprule
+\textbf{Endpoint} & \textbf{GFD, change per year (95\% CI)} & \textbf{Control, change per year (95\% CI)} & \textbf{Difference (95\% CI)} & \textbf{p} & \textbf{Random effects}\\
+\midrule\endhead
+\midrule\multicolumn{6}{r}{\scriptsize Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+MDS-UPDRS total score & 1.96\newline(−2.29 to 6.20) & 1.28\newline(−3.14 to 5.70) & 0.68\newline(−5.51 to 6.86) & 0.83 & correlated intercept and slope\\[2pt]
+MoCA & 1.97\newline(1.40 to 2.54) & 1.20\newline(0.60 to 1.80) & 0.77\newline(−0.03 to 1.56) & 0.058 & random intercept\\[2pt]
+PDQ-39 summary index & −2.89\newline(−5.79 to 0.00) & 0.89\newline(−2.17 to 3.94) & −3.78\newline(−8.08 to 0.52) & 0.084 & correlated intercept and slope\\[2pt]
+SCOPA-AUT & −0.15\newline(−1.94 to 1.63) & 0.28\newline(−1.60 to 2.15) & −0.43\newline(−2.94 to 2.08) & 0.73 & correlated intercept and slope\\[2pt]
+PSQI global score & −0.12\newline(−1.17 to 0.93) & 0.44\newline(−0.66 to 1.54) & −0.56\newline(−2.02 to 0.90) & 0.44 & correlated intercept and slope\\[2pt]
+Beck Depression Inventory & −0.44\newline(−1.86 to 0.97) & 0.01\newline(−1.49 to 1.50) & −0.45\newline(−2.53 to 1.63) & 0.67 & correlated intercept and slope\\[2pt]
+Gait speed, preferred pace & 0.12\newline(0.05 to 0.19) & 0.15\newline(0.08 to 0.23) & −0.03\newline(−0.14 to 0.07) & 0.49 & correlated intercept and slope\\[2pt]
+MDS-UPDRS Part I & 0.47\newline(−0.90 to 1.84) & −0.29\newline(−1.73 to 1.16) & 0.76\newline(−1.24 to 2.75) & 0.45 & correlated intercept and slope\\[2pt]
+MDS-UPDRS Part II & −0.04\newline(−1.20 to 1.11) & 0.23\newline(−0.99 to 1.45) & −0.28\newline(−2.00 to 1.44) & 0.75 & correlated intercept and slope\\[2pt]
+MDS-UPDRS Part III & 1.94\newline(−0.46 to 4.35) & 0.48\newline(−2.06 to 3.01) & 1.47\newline(−2.02 to 4.95) & 0.40 & correlated intercept and slope\\[2pt]
+MDS-UPDRS Part IV & −0.15\newline(−1.39 to 1.10) & 0.91\newline(−0.38 to 2.20) & −1.05\newline(−2.83 to 0.72) & 0.24 & correlated intercept and slope\\[2pt]
+Timed Up and Go & −0.73\newline(−1.16 to −0.30) & −0.31\newline(−0.76 to 0.14) & −0.42\newline(−0.98 to 0.14) & 0.14 & correlated intercept and slope\\[2pt]
+Gait speed, fast pace & 0.05\newline(−0.03 to 0.12) & 0.03\newline(−0.05 to 0.11) & 0.02\newline(−0.09 to 0.13) & 0.77 & correlated intercept and slope\\[2pt]
+Short FES-I & −0.04\newline(−0.70 to 0.63) & −0.08\newline(−0.78 to 0.62) & 0.04\newline(−0.93 to 1.02) & 0.93 & uncorrelated intercept and slope\\[2pt]
+Levodopa equivalent daily dose & 67.8\newline(−6.5 to 142.1) & 4.4\newline(−73.9 to 82.8) & 63.3\newline(−47.0 to 173.7) & 0.26 & correlated intercept and slope\\[2pt]
+\end{longtable}
+{\fontsize{8}{10.5}\selectfont\raggedright Linear mixed models on all five visits (baseline, 1.5, 6, 9, 12 months) with time in months, allocation × time and random effects per participant. Baseline means constrained to be equal. Group-specific slope intervals are Wald intervals. The difference uses Satterthwaite degrees of freedom.\par}
+\endgroup
+
+\begingroup\sffamily\setstretch{1.0}\fontsize{8.4}{10.5}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{3.4cm}>{\Centering\arraybackslash}p{4.6cm}>{\Centering\arraybackslash}p{3.9cm}>{\Centering\arraybackslash}p{3.9cm}}
+\multicolumn{4}{@{}p{\linewidth}@{}}{\tabletitle{Table S3.}{Motor outcomes and time-varying levodopa equivalent daily dose}}\\[6pt]
+\toprule
+\textbf{Endpoint} & \textbf{Association with change in LEDD per +100 mg/day LEDD (95\% CI), p} & \textbf{12-month difference, treatment policy (95\% CI)} & \textbf{12-month difference conditional on LEDD (95\% CI)}\\
+\midrule\endfirsthead
+\multicolumn{4}{l}{\small\sffamily\bfseries Table S3. Continued}\\[3pt]
+\toprule
+\textbf{Endpoint} & \textbf{Association with change in LEDD per +100 mg/day LEDD (95\% CI), p} & \textbf{12-month difference, treatment policy (95\% CI)} & \textbf{12-month difference conditional on LEDD (95\% CI)}\\
+\midrule\endhead
+\midrule\multicolumn{4}{r}{\scriptsize Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+MDS-UPDRS total score & 0.759 (−0.358 to 1.876), 0.18 & −1.04 (−7.99 to 5.90) & −1.35 (−8.24 to 5.54)\\[2pt]
+MDS-UPDRS Part III & −0.185 (−0.864 to 0.494), 0.59 & 0.20 (−3.61 to 4.01) & 0.36 (−3.57 to 4.29)\\[2pt]
+Gait speed, preferred pace & −0.008 (−0.024 to 0.008), 0.32 & −0.02 (−0.12 to 0.08) & −0.02 (−0.12 to 0.09)\\[2pt]
+Timed Up and Go & 0.086 (−0.017 to 0.190), 0.10 & −0.58 (−1.17 to 0.02) & −0.62 (−1.24 to 0.00)\\[2pt]
+\end{longtable}
+{\fontsize{8}{10.5}\selectfont\raggedright MMRM with baseline LEDD (per 100 mg/day) and the time-varying change in LEDD from baseline (per 100 mg/day) as additional covariates. Associations are conditional, observational within-trial estimates and may reflect confounding by indication (dose increases in participants who deteriorate).\par}
+\endgroup
+
+\begingroup\sffamily\setstretch{1.0}\fontsize{8.6}{10.5}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{2.4cm}>{\Centering\arraybackslash}p{2.4cm}>{\Centering\arraybackslash}p{2.0cm}>{\Centering\arraybackslash}p{2.0cm}>{\Centering\arraybackslash}p{2.4cm}>{\Centering\arraybackslash}p{2.0cm}>{\Centering\arraybackslash}p{2.0cm}}
+\multicolumn{7}{@{}p{\linewidth}@{}}{\tabletitle{Table S4.}{MoCA scores and ceiling by visit}}\\[6pt]
+\toprule
+\textbf{Visit} & \textbf{GFD mean ± SD} & \textbf{GFD score 30} & \textbf{GFD score ≥29} & \textbf{Control mean ± SD} & \textbf{Control score 30} & \textbf{Control score ≥29}\\
+\midrule\endfirsthead
+\multicolumn{7}{l}{\small\sffamily\bfseries Table S4. Continued}\\[3pt]
+\toprule
+\textbf{Visit} & \textbf{GFD mean ± SD} & \textbf{GFD score 30} & \textbf{GFD score ≥29} & \textbf{Control mean ± SD} & \textbf{Control score 30} & \textbf{Control score ≥29}\\
+\midrule\endhead
+\midrule\multicolumn{7}{r}{\scriptsize Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Baseline & 26.3 ± 2.5 & 1/30 & 3/30 & 27.5 ± 2.3 & 5/27 & 11/27\\[2pt]
+1.5 months & 26.6 ± 2.6 & 2/30 & 5/30 & 27.1 ± 2.2 & 3/27 & 9/27\\[2pt]
+6 months & 28.4 ± 2.0 & 9/30 & 20/30 & 28.3 ± 1.7 & 6/27 & 15/27\\[2pt]
+9 months & 27.8 ± 2.6 & 7/30 & 16/30 & 27.6 ± 1.8 & 3/26 & 8/26\\[2pt]
+12 months & 28.4 ± 1.5 & 8/30 & 17/30 & 28.5 ± 1.7 & 7/27 & 17/27\\[2pt]
+\end{longtable}
+\endgroup
+
+\begingroup\sffamily\setstretch{1.0}\fontsize{8.2}{10.2}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{2.9cm}>{\Centering\arraybackslash}p{1.7cm}>{\Centering\arraybackslash}p{1.2cm}>{\Centering\arraybackslash}p{1.2cm}>{\Centering\arraybackslash}p{3.0cm}>{\Centering\arraybackslash}p{1.1cm}>{\Centering\arraybackslash}p{4.0cm}}
+\multicolumn{7}{@{}p{\linewidth}@{}}{\tabletitle{Table S5.}{Detailed results of the responder analysis}}\\[6pt]
+\toprule
+\textbf{Endpoint} & \textbf{Category} & \textbf{GFD} & \textbf{Control} & \textbf{Risk difference, \% (95\% CI)} & \textbf{Fisher p} & \textbf{Odds ratio adjusted for baseline (95\% CI), p}\\
+\midrule\endfirsthead
+\multicolumn{7}{l}{\small\sffamily\bfseries Table S5. Continued}\\[3pt]
+\toprule
+\textbf{Endpoint} & \textbf{Category} & \textbf{GFD} & \textbf{Control} & \textbf{Risk difference, \% (95\% CI)} & \textbf{Fisher p} & \textbf{Odds ratio adjusted for baseline (95\% CI), p}\\
+\midrule\endhead
+\midrule\multicolumn{7}{r}{\scriptsize Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+MDS-UPDRS Part III & improved & 8/30 & 6/27 & 4 (−18 to 26) & 0.77 & 1.03 (0.28 to 3.72), 0.97\\[2pt]
+MDS-UPDRS Part III & worsened & 8/30 & 6/27 & 4 (−18 to 26) & 0.77 & 1.37 (0.40 to 4.72), 0.61\\[2pt]
+PDQ-39 summary index & improved & 10/30 & 7/27 & 7 (−16 to 29) & 0.58 & 1.42 (0.44 to 4.60), 0.56\\[2pt]
+PDQ-39 summary index & worsened & 4/30 & 6/27 & −9 (−29 to 11) & 0.49 & 0.52 (0.13 to 2.13), 0.37\\[2pt]
+\end{longtable}
+\endgroup
+
+\begingroup\sffamily\setstretch{1.0}\fontsize{8.2}{10.2}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{6.4cm}>{\Centering\arraybackslash}p{0.9cm}>{\Centering\arraybackslash}p{5.0cm}>{\Centering\arraybackslash}p{1.4cm}>{\Centering\arraybackslash}p{1.4cm}}
+\multicolumn{5}{@{}p{\linewidth}@{}}{\tabletitle{Table S6.}{MMRM 12-month differences for exploratory endpoints}}\\[6pt]
+\toprule
+\textbf{Endpoint} & \textbf{n} & \textbf{Difference GFD − control (95\% CI)} & \textbf{p} & \textbf{q (BH)}\\
+\midrule\endfirsthead
+\multicolumn{5}{l}{\small\sffamily\bfseries Table S6. Continued}\\[3pt]
+\toprule
+\textbf{Endpoint} & \textbf{n} & \textbf{Difference GFD − control (95\% CI)} & \textbf{p} & \textbf{q (BH)}\\
+\midrule\endhead
+\midrule\multicolumn{5}{r}{\scriptsize Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+\rowcolor{pale}\multicolumn{5}{l}{\sffamily\bfseries\color{navy} Gait (GAITRite) and Timed Up and Go steps\aq{16}}\\
+Cadence, preferred, steps/min & 57 & −2.8 (−7.6 to 1.9) & 0.24 & 0.74\\[2pt]
+Step time, preferred, s & 57 & 0.010 (−0.009 to 0.029) & 0.28 & 0.74\\[2pt]
+Step length, preferred, cm & 57 & 0.5 (−2.2 to 3.2) & 0.71 & 0.89\\[2pt]
+Base of support, preferred, cm & 57 & −0.3 (−1.1 to 0.6) & 0.53 & 0.79\\[2pt]
+Support phase, preferred, % & 57 & −2.5 (−5.9 to 0.8) & 0.14 & 0.74\\[2pt]
+Step time variability, preferred & 57 & −0.015 (−0.043 to 0.013) & 0.28 & 0.74\\[2pt]
+Step length variability, preferred & 57 & −0.15 (−0.56 to 0.26) & 0.46 & 0.79\\[2pt]
+Cadence, fast, steps/min & 57 & 1.5 (−4.8 to 7.9) & 0.63 & 0.86\\[2pt]
+Step time, fast, s & 57 & 0.015 (−0.021 to 0.051) & 0.41 & 0.79\\[2pt]
+Step length, fast, cm & 57 & 3.0 (−1.0 to 7.0) & 0.14 & 0.74\\[2pt]
+Base of support, fast, cm & 57 & 0.4 (−0.4 to 1.3) & 0.30 & 0.74\\[2pt]
+Support phase, fast, % & 57 & −0.2 (−3.1 to 2.6) & 0.88 & 0.92\\[2pt]
+Step time variability, fast & 57 & 0.002 (−0.048 to 0.053) & 0.92 & 0.92\\[2pt]
+Step length variability, fast & 57 & 0.12 (−0.23 to 0.48) & 0.50 & 0.79\\[2pt]
+Timed Up and Go, number of steps, steps & 57 & 0.1 (−0.8 to 1.1) & 0.82 & 0.92\\[2pt]
+\rowcolor{pale}\multicolumn{5}{l}{\sffamily\bfseries\color{navy} Body composition}\\
+Body weight, kg & 57 & −2.1 (−4.5 to 0.3) & 0.080 & 0.20\\[2pt]
+Body mass index, kg/m² & 57 & −0.8 (−1.6 to 0.1) & 0.068 & 0.20\\[2pt]
+Skeletal muscle mass (BIA), kg & 46 & −0.4 (−1.3 to 0.6) & 0.44 & 0.58\\[2pt]
+Fat mass (BIA), kg & 46 & −2.1 (−4.4 to 0.3) & 0.083 & 0.20\\[2pt]
+Total body water (BIA), L & 46 & −0.1 (−1.1 to 0.9) & 0.79 & 0.84\\[2pt]
+Body fat percentage (BIA), % & 46 & −1.5 (−3.8 to 0.8) & 0.19 & 0.31\\[2pt]
+Waist-to-hip ratio & 46 & −0.01 (−0.02 to 0.00) & 0.098 & 0.20\\[2pt]
+Basal metabolic rate (BIA), kcal/day & 46 & −3 (−31 to 26) & 0.84 & 0.84\\[2pt]
+\rowcolor{pale}\multicolumn{5}{l}{\sffamily\bfseries\color{navy} Laboratory}\\
+Total cholesterol, mmol/L & 57 & 0.16 (−0.16 to 0.49) & 0.33 & 0.47\\[2pt]
+LDL cholesterol, mmol/L & 57 & 0.15 (−0.15 to 0.46) & 0.31 & 0.47\\[2pt]
+HDL cholesterol, mmol/L & 57 & 0.07 (−0.04 to 0.17) & 0.22 & 0.47\\[2pt]
+Triglycerides, mmol/L & 57 & −0.04 (−0.27 to 0.18) & 0.70 & 0.70\\[2pt]
+Fasting glucose, mmol/L & 57 & −0.30 (−0.66 to 0.06) & 0.10 & 0.47\\[2pt]
+HbA1c, mmol/mol & 57 & −0.4 (−2.0 to 1.2) & 0.63 & 0.67\\[2pt]
+C-reactive protein, mg/L & 57 & −1.6 (−4.1 to 1.0) & 0.22 & 0.47\\[2pt]
+Albumin, g/L & 57 & 0.5 (−0.5 to 1.4) & 0.32 & 0.47\\[2pt]
+Total protein, g/L & 57 & −0.8 (−2.4 to 0.9) & 0.35 & 0.47\\[2pt]
+Prealbumin, g/L & 56 & 0.01 (0.00 to 0.02) & 0.11 & 0.47\\[2pt]
+Leukocytes, ×10\textsuperscript{9}/L & 57 & 0.34 (−0.39 to 1.08) & 0.35 & 0.47\\[2pt]
+Erythrocytes, ×10\textsuperscript{12}/L & 57 & −0.07 (−0.18 to 0.03) & 0.17 & 0.47\\[2pt]
+Haemoglobin, g/L & 57 & −1.8 (−4.6 to 1.0) & 0.21 & 0.47\\[2pt]
+Haematocrit, ratio & 57 & −0.009 (−0.018 to 0.000) & 0.046 & 0.47\\[2pt]
+Mean corpuscular volume, fL & 57 & −0.3 (−1.5 to 0.8) & 0.56 & 0.63\\[2pt]
+Platelets, ×10\textsuperscript{9}/L & 57 & 6 (−9 to 21) & 0.42 & 0.51\\[2pt]
+\end{longtable}
+{\fontsize{8}{10.5}\selectfont\raggedright Same MMRM as for the clinical endpoints. q, Benjamini–Hochberg false discovery rate within each family. BIA, bioelectrical impedance analysis.\par}
+\endgroup
+
+\begingroup\sffamily\setstretch{1.0}\fontsize{7.8}{9.6}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{2.9cm}>{\Centering\arraybackslash}p{0.6cm}>{\Centering\arraybackslash}p{3.2cm}>{\Centering\arraybackslash}p{1.0cm}>{\Centering\arraybackslash}p{1.0cm}>{\Centering\arraybackslash}p{1.4cm}>{\Centering\arraybackslash}p{1.4cm}>{\Centering\arraybackslash}p{1.0cm}>{\Centering\arraybackslash}p{2.0cm}}
+\multicolumn{9}{@{}p{\linewidth}@{}}{\tabletitle{Table S7.}{Blood NMR metabolome in three comparison types}}\\[6pt]
+\toprule
+\textbf{Metabolite} & \textbf{n} & \textbf{Adjusted ratio GFD/control (95\% CI)} & \textbf{p} & \textbf{q} & \textbf{Baseline p} & \textbf{12-month p} & \textbf{q} & \textbf{Interaction disease duration p}\\
+\midrule\endfirsthead
+\multicolumn{9}{l}{\small\sffamily\bfseries Table S7. Continued}\\[3pt]
+\toprule
+\textbf{Metabolite} & \textbf{n} & \textbf{Adjusted ratio GFD/control (95\% CI)} & \textbf{p} & \textbf{q} & \textbf{Baseline p} & \textbf{12-month p} & \textbf{q} & \textbf{Interaction disease duration p}\\
+\midrule\endhead
+\midrule\multicolumn{9}{r}{\scriptsize Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+3-Methyl-2-oxovalerate & 57 & 1.06 (0.99 to 1.14) & 0.071 & 0.83 & 0.38 & 0.042 & 0.38 & 0.61\\[2pt]
+Acetate & 57 & 0.90 (0.79 to 1.02) & 0.10 & 0.83 & 0.064 & 0.98 & 0.98 & 0.96\\[2pt]
+Formate & 57 & 1.20 (0.95 to 1.52) & 0.13 & 0.83 & <0.001 & <0.001 & 0.005 & 0.047\\[2pt]
+Glycine & 57 & 1.09 (0.97 to 1.21) & 0.14 & 0.83 & 0.19 & 0.048 & 0.38 & 0.91\\[2pt]
+Dimethylamine & 57 & 0.92 (0.81 to 1.04) & 0.18 & 0.83 & 0.53 & 0.97 & 0.98 & 0.67\\[2pt]
+Glutamine & 57 & 0.96 (0.90 to 1.02) & 0.20 & 0.83 & 0.56 & 0.40 & 0.74 & 0.42\\[2pt]
+Ascorbate & 56 & 1.24 (0.87 to 1.76) & 0.23 & 0.83 & 0.64 & 0.34 & 0.73 & 0.91\\[2pt]
+Threonine & 57 & 1.05 (0.97 to 1.12) & 0.23 & 0.83 & 1.00 & 0.28 & 0.71 & 0.97\\[2pt]
+2-Oxoisocaproate & 57 & 1.05 (0.97 to 1.14) & 0.24 & 0.83 & 0.22 & 0.089 & 0.57 & 0.98\\[2pt]
+Adenine & 56 & 0.79 (0.52 to 1.19) & 0.26 & 0.83 & 0.41 & 0.21 & 0.71 & 0.77\\[2pt]
+Leucine & 57 & 1.06 (0.95 to 1.18) & 0.29 & 0.85 & 0.16 & 0.15 & 0.71 & 0.27\\[2pt]
+Mannose & 57 & 1.09 (0.91 to 1.31) & 0.33 & 0.88 & 0.048 & 0.040 & 0.38 & 0.56\\[2pt]
+Tryptophan & 57 & 1.04 (0.95 to 1.14) & 0.39 & 0.88 & 0.20 & 0.16 & 0.71 & 0.16\\[2pt]
+Dimethylglycine & 57 & 0.95 (0.84 to 1.07) & 0.41 & 0.88 & 0.042 & 0.65 & 0.96 & 0.75\\[2pt]
+Valine & 57 & 1.04 (0.95 to 1.13) & 0.42 & 0.88 & 0.40 & 0.29 & 0.71 & 0.41\\[2pt]
+Phenylalanine & 57 & 1.03 (0.95 to 1.12) & 0.47 & 0.88 & 0.13 & 0.26 & 0.71 & 0.61\\[2pt]
+Asparagine & 57 & 0.97 (0.87 to 1.07) & 0.50 & 0.88 & 0.35 & 0.95 & 0.98 & 0.63\\[2pt]
+Isoleucine & 57 & 1.04 (0.93 to 1.17) & 0.51 & 0.88 & 0.45 & 0.37 & 0.74 & 0.46\\[2pt]
+2-Hydroxybutyrate & 57 & 1.04 (0.92 to 1.17) & 0.52 & 0.88 & 0.83 & 0.62 & 0.96 & 0.004\\[2pt]
+Lysine & 57 & 1.02 (0.95 to 1.09) & 0.61 & 0.91 & 0.32 & 0.34 & 0.73 & 0.69\\[2pt]
+Citrate & 57 & 0.98 (0.90 to 1.06) & 0.62 & 0.91 & 0.070 & 0.66 & 0.96 & 0.006\\[2pt]
+Dimethyl sulfone & 57 & 1.05 (0.85 to 1.29) & 0.66 & 0.91 & 0.27 & 0.25 & 0.71 & 0.63\\[2pt]
+Histamine & 57 & 1.01 (0.94 to 1.09) & 0.70 & 0.91 & 0.036 & 0.27 & 0.71 & 0.012\\[2pt]
+Ornithine & 57 & 1.02 (0.94 to 1.10) & 0.70 & 0.91 & 0.34 & 0.43 & 0.76 & 0.49\\[2pt]
+Lactate & 57 & 1.02 (0.93 to 1.11) & 0.73 & 0.91 & 0.31 & 0.66 & 0.96 & 0.63\\[2pt]
+3-Hydroxybutyrate & 57 & 0.95 (0.72 to 1.26) & 0.74 & 0.91 & 0.74 & 0.76 & 0.97 & 0.38\\[2pt]
+3-Hydroxyisovalerate & 57 & 0.99 (0.83 to 1.17) & 0.89 & 0.99 & 0.73 & 0.72 & 0.97 & 0.87\\[2pt]
+Alanine & 57 & 1.00 (0.92 to 1.08) & 0.91 & 0.99 & 0.85 & 0.84 & 0.98 & 0.39\\[2pt]
+Tyrosine & 57 & 0.99 (0.87 to 1.14) & 0.93 & 0.99 & 0.64 & 0.94 & 0.98 & 0.49\\[2pt]
+Glucose & 57 & 1.00 (0.92 to 1.09) & 0.94 & 0.99 & 0.96 & 0.93 & 0.98 & 0.28\\[2pt]
+Lactose & 57 & 1.00 (0.93 to 1.08) & 0.97 & 0.99 & 0.45 & 0.74 & 0.97 & 0.044\\[2pt]
+Glycerol & 57 & 1.00 (0.84 to 1.20) & 0.99 & 0.99 & 0.86 & 0.89 & 0.98 & 0.52\\[2pt]
+\end{longtable}
+{\fontsize{8}{10.5}\selectfont\raggedright Log\textsubscript{2}-transformed intensities normalised to total spectral area. Baseline-adjusted ANCOVA. Cross-sectional Welch t tests. Interaction with continuous disease duration. Q, Benjamini–Hochberg across 32 metabolites.\aq{11}\par}
+\endgroup
+
+\begingroup\sffamily\setstretch{1.0}\fontsize{8.6}{10.5}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{2.4cm}>{\Centering\arraybackslash}p{2.2cm}>{\Centering\arraybackslash}p{2.2cm}>{\Centering\arraybackslash}p{2.2cm}>{\Centering\arraybackslash}p{2.2cm}}
+\multicolumn{5}{@{}p{\linewidth}@{}}{\tabletitle{Table S8.}{Estimated within-participant correlations of the primary MMRM and model fit}}\\[6pt]
+\toprule
+\textbf{Visit} & \textbf{1.5 m} & \textbf{6 m} & \textbf{9 m} & \textbf{12 m}\\
+\midrule\endfirsthead
+\multicolumn{5}{l}{\small\sffamily\bfseries Table S8. Continued}\\[3pt]
+\toprule
+\textbf{Visit} & \textbf{1.5 m} & \textbf{6 m} & \textbf{9 m} & \textbf{12 m}\\
+\midrule\endhead
+\midrule\multicolumn{5}{r}{\scriptsize Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+1.5 m & 1.00 & 0.55 & 0.51 & 0.28\\[2pt]
+6 m & 0.55 & 1.00 & 0.62 & 0.49\\[2pt]
+9 m & 0.51 & 0.62 & 1.00 & 0.45\\[2pt]
+12 m & 0.28 & 0.49 & 0.45 & 1.00\\[2pt]
+\end{longtable}
+{\fontsize{8}{10.5}\selectfont\raggedright The AIC (REML) was 1702.6 for the primary MMRM with unstructured covariance, 1700.6 with heterogeneous compound symmetry, 1704.7 with heterogeneous continuous-time AR(1) and 1700.0 with compound symmetry. It was 1689.5 for the MMRM without the baseline × visit interaction, 1701.8 after additional adjustment for age, sex and disease duration, 1704.2 conditional on baseline LEDD and time-varying LEDD change and 1669.9 for the sum of MDS-UPDRS Parts I–III. AIC values are comparable only between models with identical fixed effects (covariance structures).\par}
+\endgroup
+\clearpage\input{tables/table_S9}
+\clearpage\input{tables/table_S10}
+\clearpage\input{tables/table_S11}
+\clearpage\input{tables/table_S12}
+\clearpage\section*{Supplementary figures}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/Figure_S1.pdf}
+\caption*{\textbf{Figure S1. Standardised 12-month MMRM differences across clinical endpoints.} Differences divided by the pooled baseline standard deviation. Values to the right favour the gluten-free diet.}
+\end{figure}\FloatBarrier
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/Figure_S2.pdf}
+\caption*{\textbf{Figure S2. Primary endpoint by subgroup (complete-case ANCOVA).} Interaction p values from allocation × subgroup tests. Exploratory.}
+\end{figure}\FloatBarrier
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/Figure_S3.pdf}
+\caption*{\textbf{Figure S3. Observed course of secondary endpoints.} Observed means with 95\% CI at each visit.}
+\end{figure}\FloatBarrier
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/Figure_S4.pdf}
+\caption*{\textbf{Figure S4. Residual diagnostics of the primary MMRM.} (A) Normal quantile–quantile plot of normalised residuals. (B) residuals against fitted values. (C) residuals by visit and group.}
+\end{figure}\FloatBarrier
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/Figure_S5.pdf}
+\caption*{\textbf{Figure S5. Distribution of MoCA scores by visit.} The proportion at the scale maximum (30 points) increases in both groups.}
+\end{figure}\FloatBarrier
+\clearpage
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/Figure_S6.pdf}
+\caption*{\textbf{Figure S6. Post hoc V6 MMRM differences across five outcomes and medication variants.} The previous MMRM (no LEDD terms) is shown beside A (baseline LEDD) and B (additionally time-varying LEDD change). Nominal 95\% intervals. GFD minus control. All models include baseline outcome × visit and allocation × visit. These comparisons assess model sensitivity and do not isolate a causal medication-independent effect. *Gait units require confirmation.}
+\end{figure}\FloatBarrier
+\clearpage
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/Figure_S7.pdf}
+\caption*{\textbf{Figure S7. Residual diagnostics for the five medication-conditional MMRMs (B).} Normalised residuals plotted against fitted values. The bounded MoCA scale and several larger residuals indicate limitations of the normal linear approximation. HC3 endpoint comparisons and participant-level influence diagnostics complement these model diagnostics. They do not eliminate selection or multiplicity concerns.}
+\end{figure}\FloatBarrier
+\end{document}

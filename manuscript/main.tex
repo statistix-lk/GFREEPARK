@@ -1,0 +1,73 @@
+% !TeX program = lualatex
+% GFREEPARK v05. Compile with: texlua build.lua
+\documentclass[fontsize=10.5pt,a4paper,DIV=10]{scrartcl}
+\usepackage[left=20mm,right=20mm,top=22mm,bottom=22mm,headheight=21pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{lmodern}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[Path=fonts/,BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[Path=fonts/,BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]
+\setmonofont{lmmono10-regular.otf}[Path=fonts/]
+\usepackage{microtype,setspace,graphicx,longtable,booktabs,array,ragged2e}
+\usepackage[table]{xcolor}
+\usepackage{caption,placeins,needspace,scrlayer-scrpage,float}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{203E50}
+\definecolor{teal}{HTML}{087E86}
+\definecolor{muted}{HTML}{526370}
+\definecolor{pale}{HTML}{EDF3F5}
+\definecolor{aqcol}{HTML}{8B5538}
+\hypersetup{pdftitle={Gluten-free diet in Parkinson's disease: GFREEPARK},pdfauthor={Kamila Poláková et al., Lucie Kretzler},pdfsubject={Author working manuscript, version 05},pdfcreator={LuaLaTeX}}
+\setkomafont{section}{\sffamily\Large\bfseries\color{navy}}
+\setkomafont{subsection}{\sffamily\normalsize\bfseries\color{navy}}
+\RedeclareSectionCommand[beforeskip=14pt,afterskip=6pt]{section}
+\RedeclareSectionCommand[beforeskip=10pt,afterskip=4pt]{subsection}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setstretch{1.12}\emergencystretch=2em
+\clubpenalty=10000\widowpenalty=10000
+\newcommand{\aq}[1]{\textsuperscript{\textcolor{aqcol}{\sffamily\scriptsize AQ#1}}}
+\newcommand{\pair}[2]{#1\newline #2}
+\newcommand{\tabletitle}[2]{{\color{teal}\sffamily\bfseries\normalsize #1}\quad{\sffamily\bfseries\normalsize #2}}
+\captionsetup{labelformat=empty,justification=raggedright,singlelinecheck=false,font={small,sf},skip=7pt}
+\setlength{\textfloatsep}{13pt}\setlength{\intextsep}{11pt}
+\renewcommand{\topfraction}{.90}\renewcommand{\bottomfraction}{.85}\renewcommand{\textfraction}{.08}
+\clearpairofpagestyles
+\ihead{\sffamily\scriptsize\color{muted}GFREEPARK\quad /\quad Poláková et al.}
+\ohead{\sffamily\scriptsize\color{muted}AUTHOR DRAFT\quad v05}
+\ifoot{\sffamily\scriptsize\color{muted}GFREEPARK author draft}
+\ofoot{\sffamily\small\color{navy}\thepage}
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{5pt}
+\begin{document}
+\thispagestyle{empty}
+{\sffamily\small\bfseries\color{teal}ORIGINAL RESEARCH\hfill GFREEPARK}\par
+\vspace{8pt}{\color{teal}\rule{\linewidth}{1.2pt}}\par
+\vspace{15pt}
+{\fontsize{28}{32}\selectfont\bfseries\color{navy}\RaggedRight Gluten-free diet in\newline Parkinson’s disease\par}
+\vspace{9pt}
+{\sffamily\fontsize{15}{20}\selectfont\color{muted}\RaggedRight The GFREEPARK randomised, rater-blinded, 12-month trial\par}
+\vspace{23pt}
+{\large\RaggedRight Kamila Poláková\textsuperscript{1}, T. Gentileová\textsuperscript{1}, M. Fialová\textsuperscript{1}, J. Rusz\textsuperscript{1,2}, H. Pelantová\textsuperscript{3}, J. Bartošová\textsuperscript{3}, B. Draboňová\textsuperscript{3}, M. Kuzma\textsuperscript{3}, D. P. Funda\textsuperscript{3}, Lucie Kretzler\textsuperscript{4}, Hana Brožová\textsuperscript{1}\aq{1}\par}
+\vspace{13pt}
+{\small\setstretch{1.05}\RaggedRight
+\textsuperscript{1}Department of Neurology and Centre of Clinical Neuroscience, First Faculty of Medicine, Charles University and General University Hospital in Prague, Prague, Czech Republic\par
+\textsuperscript{2}Department of Circuit Theory, Faculty of Electrical Engineering, Czech Technical University in Prague, Prague, Czech Republic\par
+\textsuperscript{3}Institute of Microbiology of the Czech Academy of Sciences, Prague, Czech Republic\par
+\textsuperscript{4}Deutsches Herzzentrum der Charité – University Medical Center Berlin, corporate member of Freie Universität Berlin and Humboldt-Universität zu Berlin, Department of Cardiology, Angiology and Intensive Care Medicine, Berlin, Germany\par}
+\vfill
+{\small\sffamily\RaggedRight\textbf{Correspondence}\quad Kamila Poláková, MD, PhD\par
+Department of Neurology and Centre of Clinical Neuroscience, First Faculty of Medicine, Charles University and General University Hospital in Prague, Kateřinská 30, Prague 2, Czech Republic\par
+\href{mailto:kamila.polakova@vfn.cz}{kamila.polakova@vfn.cz}\par}
+\vspace{8pt}{\color{pale}\rule{\linewidth}{1.5pt}}\par
+{\sffamily\small\color{muted}NCT05238545\hfill Version 05\par}
+{\sffamily\footnotesize\color{muted}Working manuscript for author review. It includes post hoc TUG and subgroup analyses without confirmatory subgroup claims. AQ markers identify unresolved author queries.\par}
+\clearpage
+\input{sections/abstract}
+\vspace{10pt}
+{\small\sffamily\color{muted}\textbf{Trial registration}\quad ClinicalTrials.gov NCT05238545\par
+\textbf{Keywords}\quad Parkinson’s disease, gluten-free diet, randomised trial, gut–brain axis, MDS-UPDRS, quality of life, metabolomics\par}
+\clearpage
+\input{sections/article}
+\input{sections/declarations}
+\clearpage
+\input{sections/references}
+\input{sections/author_queries}
+\end{document}
