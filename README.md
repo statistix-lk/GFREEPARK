@@ -1,10 +1,18 @@
-# GFREEPARK · Manuskript und Supplement v0.6
+# GFREEPARK
+
+## Aktuelle R Skripte
+
+Die [R Skripte vom 6. bis 8. Dezember 2026](R/2026-12/README.md) enthalten die zusammengeführten Analysen für Hauptmanuskript und Nebenmanuskript, die Auswertung zu Aminosäuren und MoCA sowie die jüngsten klinischen Nachrechnungen und Abbildungen. Die Begleitnotiz beschreibt die zehn Dateien und ihre Eingaben.
+
+## Manuskript und Supplement v0.6
+
+Die folgenden Abschnitte beschreiben den Stand vom 30. Oktober 2026. Die neueren R Skripte sind separat dokumentiert.
 
 **Arbeitsstand vom 30. Oktober 2026 für die Zusammenarbeit von Kamila Poláková und Lucie Kretzler.**
 
 *Gluten-free diet in Parkinson’s disease — The GFREEPARK randomised, rater-blinded, 12-month trial*
 
-Dieses Repository enthält die aktuelle Autorenfassung **0.6 (v06 / Version 06)** von Manuskript und Supplement. Sie beruht auf dem vollständig neu berechneten Analysestand vom 30. Oktober 2026. Die betroffenen LuaLaTeX-Zahlen werden direkt aus dem R-Ergebnisexport übernommen; alle 14 Abbildungen wurden aus dem geprüften Lauf neu erzeugt. Der R-Code steht in **einem einzigen, einheitlich formatierten Skript**.
+Der Ordner `manuscript/` enthält die Autorenfassung **0.6 (v06 / Version 06)** von Manuskript und Supplement. Sie beruht auf dem vollständig neu berechneten Analysestand vom 30. Oktober 2026. Die betroffenen LuaLaTeX-Zahlen werden direkt aus dem R-Ergebnisexport übernommen; alle 14 Abbildungen wurden aus dem geprüften Lauf neu erzeugt. Die Analysen zu v0.6 stehen in einem einzigen Skript.
 
 Die Dokumente wurden mit LuaLaTeX gebaut und die Analysen geprüft. Die technische Dokumentation steht in der [Validierung](verification/VALIDATION.md).
 
@@ -97,7 +105,7 @@ Der R-Lauf verändert die mitgelieferten Dokumente nicht direkt. Er schreibt au�
 
 Die betroffenen Text-/Tabellenangaben sind die LEDD-bedingten 12-Monats-Kontraste in Tabelle S3 und der für Bildungsjahre adjustierte MoCA-Vergleich im Manuskript. Die ursprüngliche Darstellungspräzision bleibt erhalten; es wird keine zusätzliche Genauigkeit vorgetäuscht.
 
-## Enthaltener Analyseumfang
+## Analyseumfang von v0.6
 
 - Baselinebeschreibung, ANCOVA-Vergleiche und Sensitivitätsanalysen.
 - Longitudinale MMRM-Modelle, Verlaufsschätzer, LEDD-Analysen, MoCA und Responderanalysen.
@@ -105,7 +113,7 @@ Die betroffenen Text-/Tabellenangaben sind die LEDD-bedingten 12-Monats-Kontrast
 - Die vollständige im Supplement berichtete Familie von 40 explorativen Tests sowie HC3- und Einflussdiagnostik.
 - Abbildungen 1–7 und S1–S7 mit den für v0.6 verwendeten Berechnungen.
 
-Die separat vorbereiteten **13 zusätzlichen Tests** zu gastrointestinalen Symptomen, PDQ-39-Domänen und dem globalen O’Brien-Test sind noch nicht in Manuskript oder Supplement v0.6 aufgenommen. Sie sind deshalb nicht Bestandteil dieses Repositorys. Ebenso fehlen historische Manuskriptfassungen, Rohdaten, Gesprächsarchive und Arbeitsdossiers.
+Die separat vorbereiteten **13 zusätzlichen Tests** zu gastrointestinalen Symptomen, PDQ-39-Domänen und dem globalen O’Brien-Test sind noch nicht in Manuskript oder Supplement v0.6 aufgenommen. Sie sind deshalb nicht Bestandteil des Analysestands v0.6. Ebenso fehlen historische Manuskriptfassungen, Rohdaten, Gesprächsarchive und Arbeitsdossiers.
 
 ## Wissenschaftlicher Status
 
